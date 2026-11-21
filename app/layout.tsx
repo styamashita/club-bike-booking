@@ -18,10 +18,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ja" className={`${notoSansJP.variable} h-full antialiased`}>
       <body className="min-h-full">
         <header className="border-b border-neutral-200">
-          <div className="mx-auto flex h-14 w-full max-w-md items-center px-6">
+          <div className="mx-auto flex h-14 w-full max-w-md items-center justify-between px-6">
             <Link href="/" className="text-sm font-medium tracking-wide">
               部車予約
             </Link>
+            {/* ヘッダーは固定部分なので常に出す（未ログインで押した場合は Proxy が /login へ送る） */}
+            <nav>
+              <Link
+                href="/vehicles"
+                className="-mr-2 block px-2 py-2 text-sm text-neutral-600 underline-offset-4 hover:underline"
+              >
+                部車一覧
+              </Link>
+            </nav>
           </div>
         </header>
         <main className="mx-auto w-full max-w-md px-6 py-12">{children}</main>

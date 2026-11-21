@@ -11,6 +11,7 @@ import {
   startOfTodayJst,
 } from "@/lib/datetime";
 import { prisma } from "@/lib/prisma";
+import { vehicleHref } from "@/lib/vehicles";
 import { cancelReservation, signOut } from "./actions";
 
 // トップページ：今日以降の予約一覧
@@ -40,7 +41,7 @@ async function ReservationList() {
       endAt: true,
       memo: true,
       memberId: true,
-      vehicle: { select: { name: true } },
+      vehicle: { select: { name: true, slug: true } },
       member: { select: { name: true } },
     },
   });
@@ -79,6 +80,7 @@ async function ReservationList() {
               <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
                 {group.items.map((reservation) => {
                   const isMine = reservation.memberId === member.id;
+                  const vehicleLink = vehicleHref(reservation.vehicle.slug);
                   // 同じ日のうちに終わるなら時刻だけ、日をまたぐなら日付も付ける
                   const period =
                     jstDateKey(reservation.startAt) === jstDateKey(reservation.endAt)
@@ -91,7 +93,19 @@ async function ReservationList() {
                       className="flex items-start justify-between gap-4 py-4"
                     >
                       <div className="min-w-0 space-y-1">
-                        <p className="font-medium">{reservation.vehicle.name}</p>
+                        <p className="font-medium">
+                          {/* 部車名から詳細ページへ（slug がない部車は文字だけ） */}
+                          {vehicleLink ? (
+                            <Link
+                              href={vehicleLink}
+                              className="underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-900"
+                            >
+                              {reservation.vehicle.name}
+                            </Link>
+                          ) : (
+                            reservation.vehicle.name
+                          )}
+                        </p>
                         <p className="text-sm tabular-nums">{period}</p>
                         <p className="text-sm text-neutral-600">
                           {reservation.member.name}

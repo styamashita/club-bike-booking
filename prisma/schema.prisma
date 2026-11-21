@@ -27,6 +27,8 @@ model Member {
 }
 
 // 部車
+// 紹介用の列（slug 〜 image）は prisma/data/vehicles.json のキーと同じ名前にしてある。
+// seed が slug で照合して登録・更新する。Table Editor から入れても動くように、すべて任意
 model Vehicle {
   id           String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   name         String
@@ -34,6 +36,30 @@ model Vehicle {
   // false の部車は予約できない
   isActive     Boolean       @default(true) @map("is_active")
   createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  // 詳細ページの URL（/vehicles/[slug]）と seed の照合に使う
+  slug         String?       @unique
+  // メーカー（例：SCOTT）とその読み（例：スコット）
+  brand        String?
+  brandKana    String?       @map("brand_kana")
+  country      String?
+  model        String?
+  // 限定モデル名など
+  edition      String?
+  // 種類（例：ロードバイク）
+  category     String?
+  color        String?
+  // 年式・価格は「2019年〜2021年頃」「約90,000円」のような文字で持つ
+  year         String?
+  price        String?
+  // 評価：{ "hillclimb": 2, ... }（1〜4。名前は vehicles.json の ratingLabels）
+  ratings      Json?
+  // 特徴：[{ "title": "...", "body": "..." }]
+  features     Json?
+  // おすすめ文と注意書き
+  summary      String?
+  caution      String?
+  // 写真のパス（public/vehicles/ に置いたファイル。例：/vehicles/giant-tcr-1.jpg）
+  image        String?
   reservations Reservation[]
 
   @@map("vehicles")

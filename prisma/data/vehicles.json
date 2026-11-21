@@ -1,0 +1,371 @@
+{
+  "_note": "部車の紹介データ。ratings は 1〜4（3が通常の最大、4は特に優れる）。color は写真から付けたもの。",
+  "ratingLabels": {
+    "hillclimb": "ヒルクライム",
+    "longDistance": "長距離",
+    "aero": "エアロ性能",
+    "race": "レース用途",
+    "agility": "軽快さ",
+    "comfort": "快適性",
+    "offroad": "オフロード"
+  },
+  "vehicles": [
+    {
+      "slug": "scott-speedster-50",
+      "name": "SCOTT SPEEDSTER 50",
+      "brand": "SCOTT",
+      "brandKana": "スコット",
+      "country": "スイス",
+      "model": "SPEEDSTER 50",
+      "edition": null,
+      "category": "ロードバイク",
+      "color": "白×青",
+      "year": "2013年",
+      "price": "約90,000円",
+      "ratings": {
+        "hillclimb": 2,
+        "longDistance": 1,
+        "aero": 2,
+        "race": 1,
+        "agility": 1,
+        "comfort": 2
+      },
+      "features": [
+        {
+          "title": "上位モデル譲りのエアロ形状",
+          "body": "2013年のSPEEDSTERはフルモデルチェンジした年で、SCOTTの最高峰エアロロード「FOIL」の思想を受け継いでいる。パイプの断面の後ろ側を切り落としたような形状(F01テクノロジー)になっており、エントリークラスながら風の抵抗を減らす工夫がされている。"
+        },
+        {
+          "title": "直進安定性の高いタフなフレーム",
+          "body": "SCOTTらしくフレームがしっかり作り込まれており、高速で走っているときもフラつきにくく、初心者でも安心してスピードを出せる安定感を持っている。"
+        }
+      ],
+      "summary": "SCOTTの定番ロードで、SPEEDSTER 55とは色違いです。頑丈でガシガシ使えるタフな車体なので、日々の通学や街乗り、新入生のファーストバイク(ロードバイクの基本を学ぶ練習用)としてオススメです！",
+      "caution": null,
+      "image": "/vehicles/scott-speedster-50.jpg"
+    },
+    {
+      "slug": "scott-speedster-55",
+      "name": "SCOTT SPEEDSTER 55",
+      "brand": "SCOTT",
+      "brandKana": "スコット",
+      "country": "スイス",
+      "model": "SPEEDSTER 55",
+      "edition": null,
+      "category": "ロードバイク",
+      "color": "黒×黄",
+      "year": "2013年",
+      "price": "約90,000円",
+      "ratings": {
+        "hillclimb": 2,
+        "longDistance": 1,
+        "aero": 2,
+        "race": 1,
+        "agility": 1,
+        "comfort": 2
+      },
+      "features": [
+        {
+          "title": "上位モデル譲りのエアロ形状",
+          "body": "2013年のSPEEDSTERはフルモデルチェンジした年で、SCOTTの最高峰エアロロード「FOIL」の思想を受け継いでいる。パイプの断面の後ろ側を切り落としたような形状(F01テクノロジー)になっており、エントリークラスながら風の抵抗を減らす工夫がされている。"
+        },
+        {
+          "title": "直進安定性の高いタフなフレーム",
+          "body": "SCOTTらしくフレームがしっかり作り込まれており、高速で走っているときもフラつきにくく、初心者でも安心してスピードを出せる安定感を持っている。"
+        }
+      ],
+      "summary": "黒・黄・白のコントラストがカッコいいSCOTTの定番ロードで、SPEEDSTER 50とは色違いです。頑丈でガシガシ使えるタフな車体なので、日々の通学や街乗り、新入生のファーストバイク(ロードバイクの基本を学ぶ練習用)としてオススメです！",
+      "caution": null,
+      "image": "/vehicles/scott-speedster-55.jpg"
+    },
+    {
+      "slug": "giant-tcr-1",
+      "name": "GIANT TCR 1",
+      "brand": "GIANT",
+      "brandKana": "ジャイアント",
+      "country": "台湾",
+      "model": "TCR 1",
+      "edition": null,
+      "category": "ロードバイク",
+      "color": "白",
+      "year": "2014年",
+      "price": "約140,400円",
+      "ratings": {
+        "hillclimb": 3,
+        "longDistance": 2,
+        "aero": 1,
+        "race": 3,
+        "agility": 3,
+        "comfort": 1
+      },
+      "features": [
+        {
+          "title": "元祖スローピング「TCR」ジオメトリ",
+          "body": "トップチューブが後ろ下がりに大きく傾斜した「コンパクトロードデザイン」の先駆者。フレームの三角形が小さくなることで、大幅な軽量化と「カチッ」とした高い剛性を両立しており、パワーロスが非常に少ないのが特徴。"
+        },
+        {
+          "title": "優れた加速性能",
+          "body": "踏み込んだパワーがダイレクトに推進力になるため、平地でのダッシュや、坂道での立ち漕ぎ(ダンシング)の際にグイグイと前に進む気持ちよさを味わえる。"
+        }
+      ],
+      "summary": "少し前傾姿勢が深めになる「走りの楽しさ」を味わえるスポーティな1台です！「ロードバイクらしいスピード感を体験したい」「ヒルクライムの練習をしてみたい」という時にぴったりです。",
+      "caution": null,
+      "image": "/vehicles/giant-tcr-1.jpg"
+    },
+    {
+      "slug": "merida-ride-80",
+      "name": "MERIDA RIDE 80",
+      "brand": "MERIDA",
+      "brandKana": "メリダ",
+      "country": "台湾",
+      "model": "RIDE 80",
+      "edition": null,
+      "category": "ロードバイク",
+      "color": "赤",
+      "year": "2019年〜2021年頃",
+      "price": "約110,000円",
+      "ratings": {
+        "hillclimb": 2,
+        "longDistance": 4,
+        "aero": 1,
+        "race": 1,
+        "agility": 2,
+        "comfort": 3
+      },
+      "features": [
+        {
+          "title": "ロングライド特化の快適設計(エンデュランスジオメトリ)",
+          "body": "一般的なロードバイクに比べてハンドル位置がやや高く、前傾姿勢が緩やかになるよう設計されている。長い時間乗っても首や腰が痛くなりにくいのが特徴。"
+        },
+        {
+          "title": "振動を逃がすフレーム形状",
+          "body": "後ろ側のフレーム(シートステー)がぐっと下がった位置で接続されており、路面からのガタガタとした振動を効率よく吸収する。"
+        }
+      ],
+      "summary": "「とにかく長い距離をラクに走りたい」「初めての100kmライドに挑戦したい」という人にイチオシの1台です！前傾姿勢がキツすぎないため、ロードバイクに慣れていない新入生や初心者でも安心して乗ることができます。",
+      "caution": null,
+      "image": "/vehicles/merida-ride-80.jpg"
+    },
+    {
+      "slug": "merida-scultura-100",
+      "name": "MERIDA SCULTURA 100",
+      "brand": "MERIDA",
+      "brandKana": "メリダ",
+      "country": "台湾",
+      "model": "SCULTURA 100",
+      "edition": null,
+      "category": "ロードバイク",
+      "color": "黒×青",
+      "year": "2018年",
+      "price": "約103,290円",
+      "ratings": {
+        "hillclimb": 3,
+        "longDistance": 2,
+        "aero": 1,
+        "race": 2,
+        "agility": 3,
+        "comfort": 2
+      },
+      "features": [
+        {
+          "title": "キビキビ走る軽量オールラウンダー",
+          "body": "メリダのレース用バイク「SCULTURA」の設計思想を受け継いだアルミモデル。フレーム自体が軽めに作られており、登り坂や加速時にモタつかず、シャープに走ってくれる。"
+        },
+        {
+          "title": "カーボンフォークでカチッとした操作感",
+          "body": "フロントフォークにカーボンを採用。路面の細かなガタガタを吸収しつつも、狙ったラインをピシッと曲がれる剛性を持っている。"
+        }
+      ],
+      "summary": "少し前傾姿勢が深めになる「走りの楽しさ」を味わえるスポーティな1台です！「ロードバイクらしいスピード感を体験したい」「ヒルクライムの練習をしてみたい」という時にぴったりです。",
+      "caution": null,
+      "image": "/vehicles/merida-scultura-100.jpg"
+    },
+    {
+      "slug": "orbea-aqua",
+      "name": "ORBEA AQUA",
+      "brand": "ORBEA",
+      "brandKana": "オルベア",
+      "country": "スペイン",
+      "model": "AQUA",
+      "edition": null,
+      "category": "ロードバイク",
+      "color": "白×黒",
+      "year": "2012年〜2013年頃",
+      "price": "約88,000円〜147,000円",
+      "ratings": {
+        "hillclimb": 2,
+        "longDistance": 2,
+        "aero": 1,
+        "race": 2,
+        "agility": 2,
+        "comfort": 1
+      },
+      "features": [
+        {
+          "title": "スタイリッシュなアルミフレーム",
+          "body": "ハイドロフォーミングと呼ばれる液圧成型技術で作られた、細身でスマートなアルミフレーム。"
+        },
+        {
+          "title": "確かな走行性能",
+          "body": "エントリーモデルながら、レースブランドとしてのDNAを受け継いでおり、踏み込んだパワーをしっかり推進力に変えてくれる。"
+        },
+        {
+          "title": "カーボンフォーク採用",
+          "body": "前輪を支えるフォークにカーボンを採用しているため、アルミ特有の地面からの突き上げ(微振動)を和らげ、長距離でも疲れにくい。"
+        }
+      ],
+      "summary": "初心者の練習用、日々の通学やロングライドまで幅広くこなせる万能な1台です。アルミフレーム特有のキビキビとした加速感が楽しめます。",
+      "caution": null,
+      "image": "/vehicles/orbea-aqua.jpg"
+    },
+    {
+      "slug": "cinelli-experience",
+      "name": "Cinelli EXPERIENCE",
+      "brand": "Cinelli",
+      "brandKana": "チネリ",
+      "country": "イタリア",
+      "model": "EXPERIENCE",
+      "edition": null,
+      "category": "ロードバイク",
+      "color": "黒",
+      "year": "2019年頃",
+      "price": "約184,800円",
+      "ratings": {
+        "hillclimb": 2,
+        "longDistance": 2,
+        "aero": 1,
+        "race": 3,
+        "agility": 3,
+        "comfort": 2
+      },
+      "features": [
+        {
+          "title": "名門コロンバス社の高級アルミ管材",
+          "body": "自転車フレームのパイプ名門メーカー「COLUMBUS」の高級アルミ(Airplane)を採用している。非常に軽量かつ硬く作られており、踏み込んだパワーがロスなく100%推進力に変わるような、鋭い加速感が味わえる。"
+        },
+        {
+          "title": "憧れのイタリアンデザイン",
+          "body": "チネリらしいスタイリッシュなロゴ配置と、フォーク裏やフレーム各所に隠された遊び心のあるカラーグラフィックが特徴。所有欲をそそるハイセンスな1台。"
+        },
+        {
+          "title": "本格レース対応の11速(105)",
+          "body": "現在のロードバイクのレースシーンでも標準となる「2×11速」ギアです。変速が非常にスムーズで、細かくギアを調整できるため、高強度の集団走行やアップダウンの激しいコースでも体力を温存できる。"
+        }
+      ],
+      "summary": "イタリアの名門ブランドが放つ、デザイン・走りともに非常に硬派な本格レーシングバイクです。高級アルミ管材による高い剛性と、シマノ・105(11速)の組み合わせにより、踏んだパワーがタイムラグなしで推進力に変わる鋭い加速感を持ちます。路面からの反発は強めで乗り手を選ぶが、練習やクリテリウムなど、本気でスピードを出して競い合うシーンで最高のパフォーマンスを発揮します。",
+      "caution": null,
+      "image": "/vehicles/cinelli-experience.jpg"
+    },
+    {
+      "slug": "jamis-dragon-sport-650b",
+      "name": "JAMIS DRAGON SPORT 650B",
+      "brand": "JAMIS",
+      "brandKana": "ジェイミス",
+      "country": "アメリカ",
+      "model": "DRAGON SPORT 650B",
+      "edition": null,
+      "category": "MTB",
+      "color": "シルバー",
+      "year": "2015年",
+      "price": "約151,200円",
+      "ratings": {
+        "hillclimb": 1,
+        "longDistance": 1,
+        "aero": 1,
+        "race": 1,
+        "agility": 1,
+        "comfort": 4,
+        "offroad": 4
+      },
+      "features": [
+        {
+          "title": "上質な乗り心地の高級クロモリフレーム",
+          "body": "アルミやカーボンが主流の現代において、独特の「しなり」と高い耐久性を持つクロモリ鋼(鉄の合金)を採用している。路面の衝撃をフレーム全体が優しく吸収してくれる。"
+        },
+        {
+          "title": "絶妙な27.5インチ(650B)ホイール",
+          "body": "従来の26インチの「小回りの良さ」と、29インチの「圧倒的な走破性」を良いとこ取りした現代MTBのスタンダードサイズ。"
+        },
+        {
+          "title": "本格オフロード対応の足回り",
+          "body": "世界トップシェアのRockShox製フロントサスペンションと、軽い力で強い制動力を発揮する「油圧ディスクブレーキ」を搭載。本格的な山道(トレイル)や砂利道も安全に走破できる。"
+        }
+      ],
+      "summary": "ロードバイクでは絶対に立ち入れない未舗装路(林道、砂利道、トレイル)へ冒険に行きたいときは、迷わずこの車体を選んでください。太いブロックタイヤ(Vittoria BARZO)とサスペンション、油圧ディスクブレーキのおかげで、抜群の安定感があります。",
+      "caution": null,
+      "image": "/vehicles/jamis-dragon-sport-650b.jpg"
+    },
+    {
+      "slug": "gusto-cobra-sport",
+      "name": "GUSTO COBRA SPORT",
+      "brand": "GUSTO",
+      "brandKana": "グスト",
+      "country": "台湾",
+      "model": "COBRA SPORT",
+      "edition": null,
+      "category": "ロードバイク",
+      "color": "ピンク×黒",
+      "year": "2022年頃",
+      "price": "198,000円（カスタムホイール除く）",
+      "ratings": {
+        "hillclimb": 4,
+        "longDistance": 2,
+        "aero": 2,
+        "race": 4,
+        "agility": 4,
+        "comfort": 2
+      },
+      "features": [
+        {
+          "title": "東レ製高品質フルカーボンフレーム",
+          "body": "プロチームにも機材供給を行うGUSTOらしく、航空機グレードでもある東レの「T800」カーボンを贅沢に使用。アルミフレームとは次元の違う「軽さ」と、路面の細かなガタガタを打ち消す「しなやかな乗り心地」を両立している。"
+        },
+        {
+          "title": "アルミ最高峰ホイール「レーシングゼロ」の爆発的加速",
+          "body": "極太のアルミスポークで組まれたこのホイールは、数あるロードバイク用ホイールの中でも「最も硬く、最もダイレクトに加速する」と評される名作。ペダルを踏み込んだ瞬間に、タイムラグゼロでロケットのように前に飛び出す快感を味わえる。"
+        }
+      ],
+      "summary": "部の共有車の中で、もっとも登り坂に強く、もっとも加速が鋭い「最強の決戦用フルカーボンマシン」です。軽いカーボンフレームに、アルミ最高峰の快速ホイール「レーシングゼロ」を組み合わせた贅沢な仕様になっており、坂道を登るときは驚くほど軽く進みます。大会で上位を狙いたい人や、きついヒルクライムを攻略したいエース格の部員に強くおすすめします。",
+      "caution": "非常に価値の高くデリケートな「カーボンフレーム」であるため、駐輪時の盗難対策や落車による傷には細心の注意を払って下さい。",
+      "image": "/vehicles/gusto-cobra-sport.jpg"
+    },
+    {
+      "slug": "cannondale-caad13",
+      "name": "Cannondale CAAD13 Black Lightning",
+      "brand": "Cannondale",
+      "brandKana": "キャノンデール",
+      "country": "アメリカ",
+      "model": "CAAD13",
+      "edition": "Rim \"Black Lightning\" 限定モデル",
+      "category": "ロードバイク",
+      "color": "黒×ゴールド",
+      "year": "2020年頃",
+      "price": "約240,000円（カスタムホイール除く）",
+      "ratings": {
+        "hillclimb": 3,
+        "longDistance": 2,
+        "aero": 4,
+        "race": 3,
+        "agility": 3,
+        "comfort": 3
+      },
+      "features": [
+        {
+          "title": "伝説の「カーボンキラー」最新世代(リム版)",
+          "body": "アルミとは思えないほどの軽さと、路面にしっとり吸い付くような抜群の乗り心地を両立している。「アルミ＝硬くて疲れる」という常識を覆したフレーム。"
+        },
+        {
+          "title": "トレンドのエアロ形状(ドロップドシートステー)",
+          "body": "後ろの三角形(シートステー)がかなり低い位置から生えているため、空力性能(エアロ)と、サドル周りのしなり(快適性)が劇的に向上している。"
+        },
+        {
+          "title": "特別限定「ブラックライトニング」仕様",
+          "body": "チェーンステー(後輪の横のフレーム)にゴールドの筆記体で「Black Lightning」と刻まれた限定モデル。グラフィックの美しさだけでも一見の価値がある。"
+        }
+      ],
+      "summary": "部有車の中で最高峰の走行性能を誇る軽量アルミロードバイクです。抜群の軽さと、路面に吸い付くようなしなやかな乗り心地を両立しており、さらにカンパニョーロ製のホイールが極上の走りを支えてくれます。レースでの勝利を狙う部員の決戦機としてはもちろん、純粋に機材の進化を体感したい部員にもおすすめの万能な1台です。",
+      "caution": "非常に価値の高い車体かつ限定カラーモデルであるため、駐輪時の盗難対策や落車による傷には細心の注意を払って下さい。",
+      "image": "/vehicles/cannondale-caad13.jpg"
+    }
+  ]
+}

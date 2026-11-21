@@ -22,6 +22,12 @@ Claude Code への常設ルールです。作業の前に毎回読んでくだ�
 4. 予約作成：部車・開始日時・終了日時・メモ（任意）
 5. 自分の予約のキャンセル（削除）
 6. プライバシーポリシーのページ（/privacy）：ログインしなくても見られるようにし、ログイン画面からリンクする。取得する情報（Google アカウントの名前とメールアドレス、表示名、予約内容）、使い道（部車の予約管理のみ）、第三者に渡さないこと、削除の依頼先（部の管理者）を短く書く。Google ログインを本番公開するのに必要なため
+7. 部車の写真と紹介（部員だけが見られる）
+   - 部車一覧（/vehicles）：写真・名前・色・種類を名前順に表示。isActive が false の部車も出し、「現在は予約できません」と添える
+   - 部車の詳細（/vehicles/[slug]）：写真・メーカーと国・年式と価格・評価・特徴・おすすめ文・注意書き（あるときだけ）
+   - 評価は vehicles.json の ratingLabels の名前で表示する。星は値の数だけ塗り、3つに満たない分は空の星で埋める（4のときは4つ塗る）。色はモノトーン（黄色やアクセント色は使わない）
+   - 予約作成画面の部車カードに小さな写真と色、詳細ページへのリンクを出す。予約一覧の部車名から詳細ページへ、画面上部から部車一覧へ行ける
+   - 写真は next/image で表示する。写真がない部車は写真なしで表示する
 
 ## 作らないもの（頼まれるまで追加しない）
 管理者画面、承認フロー、返却報告、鍵管理、通知、LINE 連携、デモモード、カレンダー系ライブラリ、テスト基盤、CI。
@@ -30,9 +36,10 @@ Claude Code への常設ルールです。作業の前に毎回読んでくだ�
 ## データモデル
 - Member：id, authUserId（Supabase の auth.users.id。ユニーク）, name, email, createdAt
 - Vehicle：id, name, note（任意）, isActive（既定 true。false の部車は予約できない）, createdAt
+  - 紹介用（すべて任意。名前は vehicles.json のキーと同じ）：slug（ユニーク。詳細ページの URL と seed の照合に使う）, brand（メーカー）, brandKana（メーカーの読み）, country（国）, model（モデル名）, edition（限定モデル名など）, category（種類）, color（色）, year（年式。文字）, price（価格。文字）, ratings（評価。JSON：{"hillclimb": 2, …}、値は 1〜4）, features（特徴。JSON：[{"title", "body"}]）, summary（おすすめ文）, caution（注意書き）, image（写真のパス。例：/vehicles/giant-tcr-1.jpg）
 - Reservation：id, vehicleId, memberId, startAt, endAt, memo（任意）, createdAt
 - id と createdAt は DB 側で自動生成する（id は gen_random_uuid() など。Prisma の cuid() のようにアプリ側で作る方式は使わない）。Supabase の Table Editor から行を追加しても動くようにするため
-- 部車の初期データは prisma/seed.ts で入れられるようにする（名前は仮でよい）
+- 部車のデータは prisma/data/vehicles.json に書き、prisma/seed.ts が slug で照合して登録・更新する（何度実行しても重複しない。isActive と note は触らない）。写真は public/vehicles/ に置く
 
 ## 日時の扱い
 - DB には UTC（timestamptz）で保存し、画面では日本時間（Asia/Tokyo）で入力・表示する

@@ -1,11 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { inputClass } from "@/components/styles";
 import { SubmitButton } from "@/components/submit-button";
+import { VehiclePhoto } from "@/components/vehicle-photo";
 import { createReservation, type ReservationFormState } from "./actions";
 
-type Vehicle = { id: string; name: string; note: string | null };
+type Vehicle = {
+  id: string;
+  name: string;
+  note: string | null;
+  color: string | null;
+  /** 写真のパス（ないときは写真を出さない） */
+  imageSrc: string | null;
+  /** 詳細ページの URL（slug がない部車は null） */
+  href: string | null;
+};
 
 const initialState: ReservationFormState = { error: null };
 
@@ -28,29 +39,52 @@ export function ReservationForm({
         <legend className="text-sm font-medium">部車</legend>
         <div className="space-y-2">
           {vehicles.map((vehicle) => (
-            <label
+            <div
               key={vehicle.id}
-              className="flex cursor-pointer items-start gap-3 rounded-md border border-neutral-300 px-4 py-3 has-checked:border-accent has-checked:ring-1 has-checked:ring-accent"
+              className="flex items-stretch rounded-md border border-neutral-300 has-checked:border-accent has-checked:ring-1 has-checked:ring-accent"
             >
-              <input
-                type="radio"
-                name="vehicleId"
-                value={vehicle.id}
-                required
-                defaultChecked={
-                  values ? values.vehicleId === vehicle.id : vehicles.length === 1
-                }
-                className="mt-1 size-4 accent-accent"
-              />
-              <span className="min-w-0">
-                <span className="block font-medium">{vehicle.name}</span>
-                {vehicle.note && (
-                  <span className="block text-sm text-neutral-500">
-                    {vehicle.note}
-                  </span>
+              <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 py-3 pr-2 pl-4">
+                <input
+                  type="radio"
+                  name="vehicleId"
+                  value={vehicle.id}
+                  required
+                  defaultChecked={
+                    values ? values.vehicleId === vehicle.id : vehicles.length === 1
+                  }
+                  className="size-4 shrink-0 accent-accent"
+                />
+                {/* 名前を横に書いているので、写真の代替テキストは空にする */}
+                {vehicle.imageSrc && (
+                  <VehiclePhoto
+                    src={vehicle.imageSrc}
+                    alt=""
+                    sizes="64px"
+                    className="w-16 shrink-0"
+                  />
                 )}
-              </span>
-            </label>
+                <span className="min-w-0">
+                  <span className="block font-medium">{vehicle.name}</span>
+                  {vehicle.color && (
+                    <span className="block text-sm text-neutral-500">{vehicle.color}</span>
+                  )}
+                  {vehicle.note && (
+                    <span className="block text-sm text-neutral-500">{vehicle.note}</span>
+                  )}
+                </span>
+              </label>
+
+              {/* 押し間違えて選択が変わらないよう、詳細へのリンクは label の外に置く。
+                  同じタブで開く（Cache Components では、戻ったときに入力が残る） */}
+              {vehicle.href && (
+                <Link
+                  href={vehicle.href}
+                  className="flex shrink-0 items-center border-l border-neutral-200 px-4 text-sm text-neutral-600 underline decoration-neutral-300 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+                >
+                  詳細<span className="sr-only">：{vehicle.name}</span>
+                </Link>
+              )}
+            </div>
           ))}
         </div>
       </fieldset>
