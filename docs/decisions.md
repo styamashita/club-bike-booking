@@ -16,4 +16,5 @@
 - **権限チェックは各ページと Server Action の中の `requireMember()` で行い、Proxy は未ログイン時の転送だけにする**／Proxy は matcher の書き方しだいで素通りする可能性があり、本当のチェックはデータに触る直前で行うのが確実なため。
 - **ログアウトはリンク（GET）ではなくフォームの POST（Server Action）**／画像タグなどを使って他のサイトから勝手にログアウトさせられないようにするため。
 - **create-next-app の既定どおり Cache Components（`cacheComponents: true`）を残し、Cookie を読む部分は `<Suspense>` で囲む**／最新版の既定で、Next.js 公式の with-supabase 例も同じ書き方のため。見出しなどの固定部分が先に表示される。
+- **next.config.ts で `agentRules: false` にし、`next dev` が AGENTS.md を自動で作らないようにした**／AI 向けのルールは CLAUDE.md に一本化し、内容が食い違ったりファイルが勝手に増えたりしないようにするため。
 - **依存パッケージのインストールスクリプト（npm 11 で既定では止まる）は許可していない**／`@prisma/engines` と `esbuild` のスクリプトを止めたままでも、Prisma CLI・tsx・ビルドが動くことを確認したため。
