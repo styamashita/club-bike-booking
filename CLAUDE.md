@@ -43,6 +43,7 @@ Claude Code への常設ルールです。作業の前に毎回読んでくだ�
 - サーバー側でユーザーを確認するときは Supabase の getClaims()（または getUser()）を使い、getSession() の結果は信用しない
 - Supabase のセッション更新は、Next.js 向けの公式手順（proxy.ts）に従う
 - 二重予約の防止：同じ部車で時間が重なる予約は作らせない（新しい開始 < 既存の終了 かつ 新しい終了 > 既存の開始 なら重複）。チェックと作成は同じトランザクションで行い、同時に2件来ても二重予約にならない方法にする。採用した方法は docs/decisions.md に書く
+- 今後マイグレーションを作るときは、reservations の排他制約（btree_gist）と CHECK 制約を削除・変更する SQL が含まれていないか必ず確認する
 - 入力チェック：終了 > 開始、過去の日時は不可、1回の予約は最長7日、isActive が false の部車は不可
 - RLS：Prisma で作るテーブルはすべて RLS を有効化（ポリシーなし）するマイグレーションを含める。公開されている publishable key で、テーブルを直接読み書きされないようにするため
 - DB 接続は Prisma と Supabase の公式ドキュメントに従う。アプリ実行時は DATABASE_URL（Transaction pooler・6543番・?pgbouncer=true）、マイグレーションなど Prisma CLI は DIRECT_URL（Session pooler・5432番）
