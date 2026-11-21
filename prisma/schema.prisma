@@ -40,6 +40,10 @@ model Vehicle {
 }
 
 // 予約
+// 次の2つの制約は Prisma のスキーマでは書けないので、
+// prisma/migrations/20261121000200_prevent_double_booking/migration.sql に SQL で書いてある
+// - reservations_end_after_start：終了 > 開始
+// - reservations_no_overlap：同じ部車で時間が重なる予約を禁止（排他制約・btree_gist）
 model Reservation {
   id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   vehicleId String   @map("vehicle_id") @db.Uuid

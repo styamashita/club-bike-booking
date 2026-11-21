@@ -1,13 +1,11 @@
 "use client";
 
 import { useActionState } from "react";
+import { inputClass } from "@/components/styles";
 import { SubmitButton } from "@/components/submit-button";
 import { registerMember, type RegisterState } from "./actions";
 
 const initialState: RegisterState = { error: null };
-
-const inputClass =
-  "block h-12 w-full rounded-md border border-neutral-300 bg-white px-3 text-base text-neutral-900 focus:border-neutral-900 focus:outline-none";
 
 export function RegisterForm({ defaultName }: { defaultName: string }) {
   const [state, formAction] = useActionState(registerMember, initialState);
@@ -26,7 +24,7 @@ export function RegisterForm({ defaultName }: { defaultName: string }) {
           maxLength={20}
           autoComplete="nickname"
           defaultValue={state.name ?? defaultName}
-          className={inputClass}
+          className={`${inputClass} h-12`}
         />
         <p className="text-xs text-neutral-500">20文字まで</p>
       </div>
@@ -41,7 +39,7 @@ export function RegisterForm({ defaultName }: { defaultName: string }) {
           type="password"
           required
           autoComplete="off"
-          className={inputClass}
+          className={`${inputClass} h-12`}
         />
         <p className="text-xs text-neutral-500">
           部の管理者から聞いた合言葉を入力してください

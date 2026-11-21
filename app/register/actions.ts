@@ -19,11 +19,19 @@ function sha256(value: string) {
 }
 
 /**
- * 合言葉を環境変数 CLUB_PASSPHRASE と比べる。
+ * 合言葉の表記ゆれをそろえる：NFKC 正規化（全角英数→半角など）→ 前後の空白を除く → 小文字にする。
+ * 入力値と CLUB_PASSPHRASE の両方にかけてから比べる。
+ */
+function normalizePassphrase(value: string) {
+  return value.normalize("NFKC").trim().toLowerCase();
+}
+
+/**
+ * 正規化した合言葉どうしを比べる。
  * 長さの違いで処理時間が変わらないよう、両方を SHA-256 にそろえてから timingSafeEqual で比べる。
  */
-function matchesPassphrase(input: string, expected: string) {
-  return timingSafeEqual(sha256(input), sha256(expected));
+function matchesPassphrase(normalizedInput: string, normalizedExpected: string) {
+  return timingSafeEqual(sha256(normalizedInput), sha256(normalizedExpected));
 }
 
 /**
@@ -59,16 +67,16 @@ export async function registerMember(
     };
   }
 
-  const expected = process.env.CLUB_PASSPHRASE;
+  const expected = normalizePassphrase(process.env.CLUB_PASSPHRASE ?? "");
   if (!expected) {
-    // 合言葉が設定されていないときは、誰も登録できないようにする
+    // 合言葉が設定されていない（空白だけも含む）ときは、誰も登録できないようにする
     console.error("環境変数 CLUB_PASSPHRASE が設定されていません。");
     return {
       error: "現在は登録できません。部の管理者に連絡してください。",
       name,
     };
   }
-  if (!matchesPassphrase(passphrase, expected)) {
+  if (!matchesPassphrase(normalizePassphrase(passphrase), expected)) {
     return { error: "合言葉が違います。", name };
   }
 
