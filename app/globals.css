@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/*
+ * デザインの決まりはここにまとめる。各画面で色コードを直接書かない。
+ * - 使う色は「グレーの濃淡（neutral 系だけ）＋アクセント1色＋エラーの赤」まで
+ * - 主ボタンは bg-neutral-900 に白文字。区切りは影ではなく 1px の neutral のボーダー
+ * - 角丸は rounded-md に統一する
+ * - グラデーション・すりガラス・光る影・絵文字の飾りは使わない
+ * - ダークモードは作らない
+ */
+
+@theme inline {
+  /* next/font で読み込んだ Noto Sans JP（layout.tsx で CSS 変数として渡す） */
+  --font-sans: var(--font-noto-sans-jp), sans-serif;
+}
+
+@theme {
+  /* アクセント（落ち着いた深緑）。「今日」の表示や選択中の状態など、最小限に使う */
+  --color-accent: #2f5d50;
+  /* エラー用の、彩度を抑えた赤 */
+  --color-danger: #9b3b3b;
+}
+
+body {
+  background-color: var(--color-white);
+  color: var(--color-neutral-900);
+}
