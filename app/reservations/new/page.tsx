@@ -18,7 +18,7 @@ export default function NewReservationPage({ searchParams }: PageProps<"/reserva
       <div className="space-y-3">
         <h1 className="text-2xl font-bold tracking-tight">予約する</h1>
         <p className="text-sm leading-relaxed text-neutral-600">
-          時刻は日本時間です。1回の予約は最長7日までです。
+          1回の予約は最長7日までです。
         </p>
       </div>
 
