@@ -46,6 +46,14 @@ export function startOfTodayJst(now: Date): Date {
   return new Date(`${jstDateKey(now)}T00:00:00${JST_OFFSET}`);
 }
 
+/**
+ * "YYYY-MM-DD" を日本時間のその日の0時として Date にする（URL の ?start= や ?date= に使う）。
+ * 形式が違うときや、存在しない日付のときは null。
+ */
+export function parseJstDate(value: string): Date | null {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? parseJstDateTimeLocal(`${value}T00:00`) : null;
+}
+
 /** 日数をずらした日時（夏時間がないので、1日は常に24時間として足し引きしてよい） */
 export function addDays(date: Date, days: number): Date {
   return new Date(date.getTime() + days * 24 * 60 * 60 * 1000);
@@ -96,6 +104,17 @@ function jstDateParts(date: Date) {
 export function formatJstDateLabel(date: Date): string {
   const { month, day, weekday } = jstDateParts(date);
   return `${month}月${day}日（${weekday}）`;
+}
+
+/** 例：11/22 */
+export function formatJstMonthDay(date: Date): string {
+  const { month, day } = jstDateParts(date);
+  return `${month}/${day}`;
+}
+
+/** 曜日。例：日 */
+export function formatJstWeekday(date: Date): string {
+  return jstDateParts(date).weekday;
 }
 
 /** 例：09:00 */

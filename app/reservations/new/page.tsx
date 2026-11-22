@@ -3,7 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { requireMember } from "@/lib/auth";
-import { toJstDateTimeLocal } from "@/lib/datetime";
+import { parseJstDate, startOfTodayJst, toJstDateTimeLocal } from "@/lib/datetime";
 import { prisma } from "@/lib/prisma";
 import { vehicleHref, vehicleImageSrc } from "@/lib/vehicles";
 import { ReservationForm } from "./reservation-form";
@@ -11,6 +11,29 @@ import { ReservationForm } from "./reservation-form";
 export const metadata: Metadata = {
   title: "予約する | 部車予約",
 };
+
+const HOUR_MS = 60 * 60 * 1000;
+
+/**
+ * 空き状況のマスから来たとき（?date=YYYY-MM-DD）に入れておく日時：その日の 9:00〜18:00。
+ * 今日でもう 9:00 を過ぎていれば、開始は次の正時（14:20 なら 15:00）、
+ * 終了は「その日の 18:00」と「開始の1時間後」の遅いほう。
+ * 日付が不正なときや過去の日付のときは null（何も入れない）。
+ */
+function initialRangeForDate(dateValue: string, now: Date) {
+  const day = parseJstDate(dateValue);
+  if (!day || day.getTime() < startOfTodayJst(now).getTime()) {
+    return null;
+  }
+  // 日本時間は UTC と1時間単位でずれるので、UTC で正時に切り上げても日本時間の正時になる
+  const nextHour = (Math.floor(now.getTime() / HOUR_MS) + 1) * HOUR_MS;
+  const start = Math.max(day.getTime() + 9 * HOUR_MS, nextHour);
+  const end = Math.max(day.getTime() + 18 * HOUR_MS, start + HOUR_MS);
+  return {
+    startAt: toJstDateTimeLocal(new Date(start)),
+    endAt: toJstDateTimeLocal(new Date(end)),
+  };
+}
 
 export default function NewReservationPage({ searchParams }: PageProps<"/reservations/new">) {
   return (
@@ -36,8 +59,9 @@ async function NewReservationContent({
   // 未ログインなら /login、未登録なら /register へ転送される
   await requireMember();
 
-  // 部車の詳細ページの「この部車を予約する」から来たときは ?vehicle=<slug> が付いている
-  const { vehicle: vehicleParam } = await searchParams;
+  // 部車の詳細ページの「この部車を予約する」や空き状況のマスから来たときは ?vehicle=<slug>、
+  // 空き状況のマスから来たときは ?date=YYYY-MM-DD も付いている
+  const { vehicle: vehicleParam, date: dateParam } = await searchParams;
   const selectedSlug = typeof vehicleParam === "string" ? vehicleParam : null;
 
   // isActive が false の部車は選択肢に出さない（サーバー側でも断る）
@@ -74,17 +98,21 @@ async function NewReservationContent({
   // 過去の日時を選びにくくするための目安（最終的なチェックはサーバーで行う）。
   // 今の時刻はリクエスト時に取る（Cache Components では new Date() の前に connection() が必要）
   await connection();
-  const minValue = toJstDateTimeLocal(new Date());
+  const now = new Date();
+  const minValue = toJstDateTimeLocal(now);
+  const initialRange = typeof dateParam === "string" ? initialRangeForDate(dateParam, now) : null;
 
   return (
     <div className="space-y-4">
-      {/* 選ぶ部車が変わったらフォームを作り直す。Cache Components では前に開いたときの
-          入力が残るので、そのままだと詳細ページで選んだ部車が反映されないため */}
+      {/* 選ぶ部車や日時が変わったらフォームを作り直す。Cache Components では前に開いたときの
+          入力が残るので、そのままだと詳細ページや空き状況で選んだ内容が反映されないため */}
       <ReservationForm
-        key={initialVehicleId ?? "none"}
+        key={`${initialVehicleId ?? "none"}:${initialRange?.startAt ?? ""}`}
         vehicles={vehicles}
         minValue={minValue}
         initialVehicleId={initialVehicleId}
+        initialStartAt={initialRange?.startAt}
+        initialEndAt={initialRange?.endAt}
       />
       <BackLink />
     </div>

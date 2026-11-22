@@ -51,9 +51,14 @@ async function ReservationList() {
     <div className="space-y-12">
       <div className="space-y-6">
         <h1 className="text-2xl font-bold tracking-tight">予約一覧</h1>
-        <Link href="/reservations/new" className={buttonClass.primary}>
-          予約する
-        </Link>
+        <div className="space-y-3">
+          <Link href="/reservations/new" className={buttonClass.primary}>
+            予約する
+          </Link>
+          <Link href="/calendar" className={buttonClass.secondary}>
+            空き状況を見る
+          </Link>
+        </div>
       </div>
 
       {/* 一覧のすぐ下から過去の予約へ行けるようにする */}

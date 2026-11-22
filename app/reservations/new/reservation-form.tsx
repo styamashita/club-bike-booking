@@ -27,18 +27,24 @@ export function ReservationForm({
   vehicles,
   minValue,
   initialVehicleId,
+  initialStartAt,
+  initialEndAt,
 }: {
   vehicles: Vehicle[];
   minValue: string;
-  /** 部車の詳細ページの「この部車を予約する」から来たときに、最初から選んでおく部車 */
+  /** 部車の詳細ページの「この部車を予約する」や空き状況から来たときに、最初から選んでおく部車 */
   initialVehicleId?: string;
+  /** 空き状況のマスから来たときに入れておく開始・終了日時（"YYYY-MM-DDTHH:mm"） */
+  initialStartAt?: string;
+  initialEndAt?: string;
 }) {
   const [state, formAction] = useActionState(createReservation, initialState);
   const values = state.values;
 
   // 終了日時の最小値は、選んだ開始日時に合わせる（最終的なチェックはサーバーで行う）。
   // 形式が同じ「YYYY-MM-DDTHH:mm」なので、文字列のまま比べて遅いほうを使う
-  const [startValue, setStartValue] = useState(values?.startAt ?? "");
+  // 入れておく値は「エラーで戻ったとき（送った値）」＞「空き状況から来たときの初期値」の順
+  const [startValue, setStartValue] = useState(values?.startAt ?? initialStartAt ?? "");
   const endMinValue = startValue > minValue ? startValue : minValue;
 
   // 部車の初期選択：エラーで戻ったとき（送った値）＞ 詳細ページから来たとき ＞ 部車が1台だけのとき
@@ -112,7 +118,7 @@ export function ReservationForm({
           type="datetime-local"
           required
           min={minValue}
-          defaultValue={values?.startAt}
+          defaultValue={values?.startAt ?? initialStartAt}
           onChange={(event) => setStartValue(event.target.value)}
           className={dateTimeInputClass}
         />
@@ -128,7 +134,7 @@ export function ReservationForm({
           type="datetime-local"
           required
           min={endMinValue}
-          defaultValue={values?.endAt}
+          defaultValue={values?.endAt ?? initialEndAt}
           className={dateTimeInputClass}
         />
       </div>
