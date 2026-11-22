@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 /** 何日前までさかのぼって表示するか */
 const HISTORY_DAYS = 30;
 
-// 過去の予約：昨日以前に終わった予約（直近30日分）。閲覧だけで、キャンセルはできない
+// 過去の予約：終わった予約（今日終わった分も含めて直近30日分）。閲覧だけで、キャンセルはできない
 export default function HistoryPage() {
   return (
     <div className="space-y-10">
@@ -37,12 +37,14 @@ async function HistoryList() {
   const member = await requireMember();
   // 今の時刻はリクエスト時に取る（Cache Components では new Date() の前に connection() が必要）
   await connection();
-  const todayStart = startOfTodayJst(new Date());
+  const now = new Date();
+  // 今日を含めて30日間：今日が 11/22 なら 10/24 0時（日本時間）から
+  const since = addDays(startOfTodayJst(now), -(HISTORY_DAYS - 1));
 
-  // 終了が「今日0時（日本時間）」より前で、その30日前の0時以降の予約。
-  // トップの一覧（終了が今日0時以降）とちょうど重ならず、間も空かない
+  // 終了が今以前で、30日間の始まり以降の予約（今日終わった予約も含む）。
+  // トップの一覧（終了が今より後）とちょうど重ならず、間も空かない
   const reservations = await prisma.reservation.findMany({
-    where: { endAt: { gte: addDays(todayStart, -HISTORY_DAYS), lt: todayStart } },
+    where: { endAt: { lte: now, gte: since } },
     orderBy: [{ startAt: "desc" }, { createdAt: "desc" }],
     select: {
       id: true,
@@ -63,7 +65,7 @@ async function HistoryList() {
       <div className="space-y-3">
         <h1 className="text-2xl font-bold tracking-tight">過去の予約</h1>
         <p className="text-sm text-neutral-600">
-          昨日までの{HISTORY_DAYS}日間に終わった予約を、新しい順に表示しています。
+          今日までの{HISTORY_DAYS}日間に終わった予約を、新しい順に表示しています。
         </p>
       </div>
 

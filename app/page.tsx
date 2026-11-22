@@ -5,16 +5,11 @@ import { CancelButton } from "@/components/cancel-button";
 import { ReservationSummary } from "@/components/reservation-summary";
 import { buttonClass } from "@/components/styles";
 import { requireMember } from "@/lib/auth";
-import {
-  formatJstDateLabel,
-  groupByJstStartDate,
-  jstDateKey,
-  startOfTodayJst,
-} from "@/lib/datetime";
+import { formatJstDateLabel, groupByJstStartDate, jstDateKey } from "@/lib/datetime";
 import { prisma } from "@/lib/prisma";
 import { cancelReservation, signOut } from "./actions";
 
-// トップページ：今日以降の予約一覧
+// トップページ：これからの予約と利用中の予約の一覧
 export default function HomePage() {
   return (
     // ログイン状態を Cookie から読むので Suspense の中で行う
@@ -33,9 +28,10 @@ async function ReservationList() {
   const now = new Date();
   const todayKey = jstDateKey(now);
 
-  // 終了が今日0時（日本時間）以降の予約。利用中の予約や今日終わった予約も含む
+  // 終了が今より後の予約（これからの予約と利用中の予約）。
+  // 終わった予約（終了が今以前）は過去の予約（/history）に出るので、ちょうど重ならない
   const reservations = await prisma.reservation.findMany({
-    where: { endAt: { gte: startOfTodayJst(now) } },
+    where: { endAt: { gt: now } },
     orderBy: [{ startAt: "asc" }, { createdAt: "asc" }],
     select: {
       id: true,
@@ -63,7 +59,7 @@ async function ReservationList() {
       {/* 一覧のすぐ下から過去の予約へ行けるようにする */}
       <div className="space-y-6">
         {groups.length === 0 ? (
-          <p className="text-sm text-neutral-600">今日以降の予約はまだありません。</p>
+          <p className="text-sm text-neutral-600">これからの予約はまだありません。</p>
         ) : (
           <div className="space-y-10">
             {groups.map((group) => (
