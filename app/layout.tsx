@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Noto_Sans_JP } from "next/font/google";
 import Link from "next/link";
+import { Suspense } from "react";
+import { HeaderNav } from "@/components/header-nav";
 import "./globals.css";
 
 const notoSansJP = Noto_Sans_JP({
@@ -22,16 +24,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="text-sm font-medium tracking-wide">
               部車予約
             </Link>
-            {/* ヘッダーは固定部分なので常に出す（未ログインで押した場合は Proxy が /login へ送る）。
-                押しやすいよう高さは 44px */}
-            <nav>
-              <Link
-                href="/vehicles"
-                className="-mr-2 inline-flex h-11 items-center px-2 text-sm text-neutral-600 underline-offset-4 hover:underline"
-              >
-                部車一覧
-              </Link>
-            </nav>
+            {/* 部員だけに「部車一覧」を出す。ログイン状態を Cookie から読むので Suspense の中で行う
+                （読み込み中は何も出さない。左の「部車予約」の位置は変わらない） */}
+            <Suspense fallback={null}>
+              <HeaderNav />
+            </Suspense>
           </div>
         </header>
         <main className="mx-auto w-full max-w-md px-6 py-12">{children}</main>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { CancelButton } from "@/components/cancel-button";
 import { buttonClass } from "@/components/styles";
@@ -25,9 +26,11 @@ export default function HomePage() {
 }
 
 async function ReservationList() {
-  // 未ログインなら /login、未登録なら /register へ転送される。
-  // new Date() はこの後で使う（Cache Components では Cookie などを読んだ後でないと使えない）
+  // 未ログインなら /login、未登録なら /register へ転送される
   const member = await requireMember();
+  // 今の時刻はリクエストのたびに変わるので、事前レンダリングではなくリクエスト時に取る
+  // （Cache Components では new Date() の前に connection() が必要）
+  await connection();
   const now = new Date();
   const todayKey = jstDateKey(now);
 

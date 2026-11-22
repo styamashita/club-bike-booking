@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { requireMember } from "@/lib/auth";
 import { toJstDateTimeLocal } from "@/lib/datetime";
@@ -70,7 +71,9 @@ async function NewReservationContent({
     ? rows.find((vehicle) => vehicle.slug === selectedSlug)?.id
     : undefined;
 
-  // 過去の日時を選びにくくするための目安（最終的なチェックはサーバーで行う）
+  // 過去の日時を選びにくくするための目安（最終的なチェックはサーバーで行う）。
+  // 今の時刻はリクエスト時に取る（Cache Components では new Date() の前に connection() が必要）
+  await connection();
   const minValue = toJstDateTimeLocal(new Date());
 
   return (

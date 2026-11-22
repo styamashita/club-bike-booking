@@ -1,8 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-// ログインしていなくても開けるパス（/privacy は Google ログインの本番公開に必要なので公開する）
-const PUBLIC_PATHS = ["/login", "/auth", "/privacy"];
+// ログインしていなくても開けるパス
+// - /privacy は Google ログインの本番公開に必要なので公開する
+// - /manifest.webmanifest はブラウザが Cookie なしで取りに来るので、転送すると読めなくなる
+const PUBLIC_PATHS = ["/login", "/auth", "/privacy", "/manifest.webmanifest"];
 
 function isPublicPath(pathname: string) {
   return PUBLIC_PATHS.some(
