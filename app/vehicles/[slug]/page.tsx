@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { RatingStars } from "@/components/rating-stars";
+import { ReservationSummary } from "@/components/reservation-summary";
 import { buttonClass } from "@/components/styles";
 import { FULL_WIDTH_PHOTO_SIZES, VehiclePhoto } from "@/components/vehicle-photo";
 import { requireMember } from "@/lib/auth";
@@ -17,7 +19,10 @@ export const metadata: Metadata = {
   title: "部車の紹介 | 部車予約",
 };
 
-// 部車の詳細：写真・メーカーと国・年式と価格・評価・特徴・おすすめ・注意書き
+/** 「最近の利用」に出す件数 */
+const RECENT_USAGE_LIMIT = 5;
+
+// 部車の詳細：写真・メーカーと国・年式と価格・評価・特徴・おすすめ・注意書き・最近の利用
 export default function VehicleDetailPage({ params }: PageProps<"/vehicles/[slug]">) {
   return (
     <div className="space-y-10">
@@ -32,10 +37,30 @@ export default function VehicleDetailPage({ params }: PageProps<"/vehicles/[slug
 
 async function VehicleDetail({ params }: Pick<PageProps<"/vehicles/[slug]">, "params">) {
   // 未ログインなら /login、未登録なら /register へ転送される
-  await requireMember();
+  const member = await requireMember();
   const { slug } = await params;
+  // 今の時刻はリクエスト時に取る（Cache Components では new Date() の前に connection() が必要）
+  await connection();
+  const now = new Date();
 
-  const vehicle = await prisma.vehicle.findUnique({ where: { slug } });
+  // 部車と「最近の利用」（その部車の終わった予約を新しい順に5件）を同時に読む
+  const [vehicle, recentReservations] = await Promise.all([
+    prisma.vehicle.findUnique({ where: { slug } }),
+    prisma.reservation.findMany({
+      where: { vehicle: { slug }, endAt: { lte: now } },
+      // 同じ部車の予約は時間が重ならないので、開始の新しい順＝終了の新しい順
+      orderBy: [{ startAt: "desc" }, { createdAt: "desc" }],
+      take: RECENT_USAGE_LIMIT,
+      select: {
+        id: true,
+        startAt: true,
+        endAt: true,
+        memo: true,
+        memberId: true,
+        member: { select: { name: true } },
+      },
+    }),
+  ]);
 
   // 英語の 404 ページではなく、日本語で伝える
   if (!vehicle) {
@@ -156,6 +181,30 @@ async function VehicleDetail({ params }: Pick<PageProps<"/vehicles/[slug]">, "pa
           <p className="text-sm leading-relaxed text-neutral-700">{vehicle.caution}</p>
         </section>
       )}
+
+      {/* 終わった予約の履歴。閲覧だけなので、自分の予約でもキャンセルボタンは出さない */}
+      <section className="space-y-4">
+        <h2 className="font-bold">最近の利用</h2>
+        {recentReservations.length === 0 ? (
+          <p className="text-sm text-neutral-600">終わった予約はまだありません。</p>
+        ) : (
+          <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
+            {recentReservations.map((reservation) => (
+              <li key={reservation.id} className="py-4">
+                {/* 日付の見出しがないので、同じ日の予約にも日付を付ける */}
+                <ReservationSummary
+                  startAt={reservation.startAt}
+                  endAt={reservation.endAt}
+                  memberName={reservation.member.name}
+                  isMine={reservation.memberId === member.id}
+                  memo={reservation.memo}
+                  withDate
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </article>
   );
 }

@@ -46,6 +46,31 @@ export function startOfTodayJst(now: Date): Date {
   return new Date(`${jstDateKey(now)}T00:00:00${JST_OFFSET}`);
 }
 
+/** 日数をずらした日時（夏時間がないので、1日は常に24時間として足し引きしてよい） */
+export function addDays(date: Date, days: number): Date {
+  return new Date(date.getTime() + days * 24 * 60 * 60 * 1000);
+}
+
+/**
+ * 予約を開始日（日本時間）ごとにまとめる。並び順は渡した順のまま。
+ * 例：[{ key: "2026-11-22", date: 開始日時, items: [...] }, ...]
+ */
+export function groupByJstStartDate<T extends { startAt: Date }>(
+  items: T[],
+): { key: string; date: Date; items: T[] }[] {
+  const groups: { key: string; date: Date; items: T[] }[] = [];
+  for (const item of items) {
+    const key = jstDateKey(item.startAt);
+    const last = groups.at(-1);
+    if (last?.key === key) {
+      last.items.push(item);
+    } else {
+      groups.push({ key, date: item.startAt, items: [item] });
+    }
+  }
+  return groups;
+}
+
 const dateFormatter = new Intl.DateTimeFormat("ja-JP", {
   timeZone: TIME_ZONE,
   month: "numeric",
