@@ -22,11 +22,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="text-sm font-medium tracking-wide">
               部車予約
             </Link>
-            {/* ヘッダーは固定部分なので常に出す（未ログインで押した場合は Proxy が /login へ送る） */}
+            {/* ヘッダーは固定部分なので常に出す（未ログインで押した場合は Proxy が /login へ送る）。
+                押しやすいよう高さは 44px */}
             <nav>
               <Link
                 href="/vehicles"
-                className="-mr-2 block px-2 py-2 text-sm text-neutral-600 underline-offset-4 hover:underline"
+                className="-mr-2 inline-flex h-11 items-center px-2 text-sm text-neutral-600 underline-offset-4 hover:underline"
               >
                 部車一覧
               </Link>

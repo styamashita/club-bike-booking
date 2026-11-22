@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { SubmitButton } from "@/components/submit-button";
@@ -32,6 +33,13 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
         <form action={signInWithGoogle}>
           <SubmitButton>Google でログイン</SubmitButton>
         </form>
+        {/* ログインしなくても見られる。押しやすいよう高さは 44px */}
+        <Link
+          href="/privacy"
+          className="flex h-11 items-center justify-center text-sm text-neutral-600 underline-offset-4 hover:underline"
+        >
+          プライバシーポリシー
+        </Link>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { RatingStars } from "@/components/rating-stars";
+import { buttonClass } from "@/components/styles";
 import { FULL_WIDTH_PHOTO_SIZES, VehiclePhoto } from "@/components/vehicle-photo";
 import { requireMember } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -73,7 +74,7 @@ async function VehicleDetail({ params }: Pick<PageProps<"/vehicles/[slug]">, "pa
           />
         )}
         <div className="space-y-2">
-          <h1 className="text-2xl font-bold tracking-tight">{vehicle.name}</h1>
+          <h1 className="text-2xl font-bold tracking-tight break-words">{vehicle.name}</h1>
           {vehicle.edition && <p className="text-sm text-neutral-500">{vehicle.edition}</p>}
           {/* 色は文字だけで出す（部車ごとの色分けはしない） */}
           {subtitle && <p className="text-sm text-neutral-600">{subtitle}</p>}
@@ -81,6 +82,16 @@ async function VehicleDetail({ params }: Pick<PageProps<"/vehicles/[slug]">, "pa
             <p className="text-sm text-neutral-500">現在は予約できません</p>
           )}
         </div>
+
+        {/* 予約できる部車だけ、その部車を選んだ状態で予約画面へ（最初の画面に入る位置に置く） */}
+        {vehicle.isActive && vehicle.slug && (
+          <Link
+            href={`/reservations/new?vehicle=${encodeURIComponent(vehicle.slug)}`}
+            className={buttonClass.primary}
+          >
+            この部車を予約する
+          </Link>
+        )}
       </div>
 
       {specs.length > 0 && (
@@ -96,11 +107,18 @@ async function VehicleDetail({ params }: Pick<PageProps<"/vehicles/[slug]">, "pa
 
       {ratings.length > 0 && (
         <section className="space-y-4">
-          <h2 className="font-bold">評価</h2>
+          <div className="space-y-1">
+            <h2 className="font-bold">評価</h2>
+            <p className="text-xs text-neutral-500">星3つで十分高い評価、4つは特に優れる</p>
+          </div>
+          {/* 「名前｜星」の2列。星はどの項目も4つ分なので、列の幅と位置がそろう */}
           <ul className="space-y-3">
             {ratings.map((rating) => (
-              <li key={rating.key} className="flex items-center justify-between gap-4 text-sm">
-                <span>{rating.label}</span>
+              <li
+                key={rating.key}
+                className="grid grid-cols-[1fr_auto] items-center gap-4 text-sm"
+              >
+                <span className="min-w-0 break-words">{rating.label}</span>
                 <RatingStars value={rating.value} />
               </li>
             ))}

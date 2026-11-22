@@ -1,8 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-// ログインしていなくても開けるパス（/privacy を作ったらここに足す）
-const PUBLIC_PATHS = ["/login", "/auth"];
+// ログインしていなくても開けるパス（/privacy は Google ログインの本番公開に必要なので公開する）
+const PUBLIC_PATHS = ["/login", "/auth", "/privacy"];
 
 function isPublicPath(pathname: string) {
   return PUBLIC_PATHS.some(

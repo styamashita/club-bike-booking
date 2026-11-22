@@ -1,18 +1,20 @@
 import { Star } from "lucide-react";
 
-// 星は最低3つ並べる（3が通常の最大。4のときは4つ並べて全部塗る）
-const MIN_STARS = 3;
+// 評価は 1〜4。どの項目も4つ分の枠で表示して、星の列の幅をそろえる
+const STAR_SLOTS = 4;
 
 /**
- * 評価の星。値の数だけ塗り、3つに満たない分は空の星で埋める（例：1 → ★☆☆、4 → ★★★★）。
+ * 評価の星。常に4つ並べ、値の数だけ塗り、残りは空の星にする（例：1 → ★☆☆☆、3 → ★★★☆）。
  * 色はモノトーン（塗りは neutral-900、空は neutral-300 の線だけ）。黄色やアクセント色は使わない。
  */
 export function RatingStars({ value }: { value: number }) {
-  const count = Math.max(MIN_STARS, value);
-
   return (
-    <span role="img" aria-label={`星${value}つ`} className="flex items-center gap-0.5">
-      {Array.from({ length: count }, (_, index) => (
+    <span
+      role="img"
+      aria-label={`星${STAR_SLOTS}つ中${value}つ`}
+      className="flex shrink-0 items-center gap-0.5"
+    >
+      {Array.from({ length: STAR_SLOTS }, (_, index) => (
         <Star
           key={index}
           strokeWidth={1.5}

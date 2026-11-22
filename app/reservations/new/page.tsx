@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "予約する | 部車予約",
 };
 
-export default function NewReservationPage() {
+export default function NewReservationPage({ searchParams }: PageProps<"/reservations/new">) {
   return (
     <div className="space-y-10">
       <div className="space-y-3">
@@ -23,15 +23,21 @@ export default function NewReservationPage() {
 
       {/* ログイン状態を Cookie から読むので Suspense の中で行う */}
       <Suspense fallback={<p className="text-sm text-neutral-500">読み込み中…</p>}>
-        <NewReservationContent />
+        <NewReservationContent searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function NewReservationContent() {
+async function NewReservationContent({
+  searchParams,
+}: Pick<PageProps<"/reservations/new">, "searchParams">) {
   // 未ログインなら /login、未登録なら /register へ転送される
   await requireMember();
+
+  // 部車の詳細ページの「この部車を予約する」から来たときは ?vehicle=<slug> が付いている
+  const { vehicle: vehicleParam } = await searchParams;
+  const selectedSlug = typeof vehicleParam === "string" ? vehicleParam : null;
 
   // isActive が false の部車は選択肢に出さない（サーバー側でも断る）
   const rows = await prisma.vehicle.findMany({
@@ -59,12 +65,24 @@ async function NewReservationContent() {
     );
   }
 
+  // 予約できる部車の slug と一致したときだけ選んでおく（存在しない・停止中なら何も選ばない）
+  const initialVehicleId = selectedSlug
+    ? rows.find((vehicle) => vehicle.slug === selectedSlug)?.id
+    : undefined;
+
   // 過去の日時を選びにくくするための目安（最終的なチェックはサーバーで行う）
   const minValue = toJstDateTimeLocal(new Date());
 
   return (
     <div className="space-y-4">
-      <ReservationForm vehicles={vehicles} minValue={minValue} />
+      {/* 選ぶ部車が変わったらフォームを作り直す。Cache Components では前に開いたときの
+          入力が残るので、そのままだと詳細ページで選んだ部車が反映されないため */}
+      <ReservationForm
+        key={initialVehicleId ?? "none"}
+        vehicles={vehicles}
+        minValue={minValue}
+        initialVehicleId={initialVehicleId}
+      />
       <BackLink />
     </div>
   );

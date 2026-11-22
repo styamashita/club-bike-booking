@@ -5,7 +5,7 @@ import { buttonClass } from "@/components/styles";
 import { requireMember } from "@/lib/auth";
 import {
   formatJstDateLabel,
-  formatJstPeriod,
+  formatJstShortDateTime,
   formatJstTime,
   jstDateKey,
   startOfTodayJst,
@@ -82,17 +82,16 @@ async function ReservationList() {
                   const isMine = reservation.memberId === member.id;
                   const vehicleLink = vehicleHref(reservation.vehicle.slug);
                   // 同じ日のうちに終わるなら時刻だけ、日をまたぐなら日付も付ける
-                  const period =
-                    jstDateKey(reservation.startAt) === jstDateKey(reservation.endAt)
-                      ? `${formatJstTime(reservation.startAt)}〜${formatJstTime(reservation.endAt)}`
-                      : formatJstPeriod(reservation.startAt, reservation.endAt);
+                  const isSameDay =
+                    jstDateKey(reservation.startAt) === jstDateKey(reservation.endAt);
 
                   return (
                     <li
                       key={reservation.id}
                       className="flex items-start justify-between gap-4 py-4"
                     >
-                      <div className="min-w-0 space-y-1">
+                      {/* 長い英単語などでも横にはみ出さないよう break-words を付ける */}
+                      <div className="min-w-0 space-y-1 break-words">
                         <p className="font-medium">
                           {/* 部車名から詳細ページへ（slug がない部車は文字だけ） */}
                           {vehicleLink ? (
@@ -106,21 +105,36 @@ async function ReservationList() {
                             reservation.vehicle.name
                           )}
                         </p>
-                        <p className="text-sm tabular-nums">{period}</p>
+                        {isSameDay ? (
+                          <p className="text-sm tabular-nums">
+                            {formatJstTime(reservation.startAt)}〜{formatJstTime(reservation.endAt)}
+                          </p>
+                        ) : (
+                          // 日をまたぐ期間は長いので、変な位置で折り返さないよう開始と終了で行を分ける
+                          <p className="text-sm tabular-nums">
+                            <span className="block">
+                              {formatJstShortDateTime(reservation.startAt)}〜
+                            </span>
+                            <span className="block">
+                              {formatJstShortDateTime(reservation.endAt)}
+                            </span>
+                          </p>
+                        )}
                         <p className="text-sm text-neutral-600">
                           {reservation.member.name}
                           {isMine && <span className="text-neutral-500">（自分）</span>}
                         </p>
                         {reservation.memo && (
-                          <p className="text-sm whitespace-pre-wrap break-words text-neutral-500">
+                          <p className="text-sm whitespace-pre-wrap text-neutral-500">
                             {reservation.memo}
                           </p>
                         )}
                       </div>
 
                       {/* キャンセルできるのは自分の予約だけ（サーバー側でも本人か確かめる） */}
+                      {/* form 自体を縮ませない（縮むとボタンの文字が縦に折り返す） */}
                       {isMine && (
-                        <form action={cancelReservation}>
+                        <form action={cancelReservation} className="shrink-0">
                           <input type="hidden" name="id" value={reservation.id} />
                           <CancelButton />
                         </form>
@@ -136,10 +150,11 @@ async function ReservationList() {
 
       <div className="flex items-center justify-between gap-4 border-t border-neutral-200 pt-6 text-sm text-neutral-600">
         <span className="min-w-0 truncate">{member.name}さんでログイン中</span>
-        <form action={signOut}>
+        {/* 押しやすいよう高さは 44px。form ごと縮ませない */}
+        <form action={signOut} className="shrink-0">
           <button
             type="submit"
-            className="shrink-0 rounded-md px-2 py-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-neutral-900"
+            className="-mr-2 inline-flex h-11 items-center rounded-md px-2 whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-neutral-900"
           >
             ログアウト
           </button>

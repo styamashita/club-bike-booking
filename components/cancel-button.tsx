@@ -18,7 +18,7 @@ export function CancelButton() {
           event.preventDefault();
         }
       }}
-      className="h-11 shrink-0 rounded-md border border-neutral-300 bg-white px-4 text-sm text-neutral-700 transition-colors hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 disabled:cursor-not-allowed disabled:text-neutral-400"
+      className="h-11 shrink-0 whitespace-nowrap rounded-md border border-neutral-300 bg-white px-4 text-sm text-neutral-700 transition-colors hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 disabled:cursor-not-allowed disabled:text-neutral-400"
     >
       {pending ? "処理中…" : "キャンセル"}
     </button>

@@ -62,7 +62,7 @@ async function VehicleList() {
                 sizes={FULL_WIDTH_PHOTO_SIZES}
               />
             )}
-            <div className="space-y-1">
+            <div className="space-y-1 break-words">
               <p className="font-medium">{vehicle.name}</p>
               {/* 色は文字だけで出す（部車ごとの色分けはしない） */}
               {subtitle && <p className="text-sm text-neutral-600">{subtitle}</p>}
