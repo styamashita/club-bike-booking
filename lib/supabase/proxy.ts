@@ -4,7 +4,9 @@ import { NextResponse, type NextRequest } from "next/server";
 // ログインしていなくても開けるパス
 // - /privacy は Google ログインの本番公開に必要なので公開する
 // - /manifest.webmanifest はブラウザが Cookie なしで取りに来るので、転送すると読めなくなる
-const PUBLIC_PATHS = ["/login", "/auth", "/privacy", "/manifest.webmanifest"];
+// - /api/keep-alive は Vercel の Schedules が呼ぶ。ログインではなく CRON_SECRET で認証する
+//   （Route Handler の中で確かめ、一致しなければ 401 を返す）
+const PUBLIC_PATHS = ["/login", "/auth", "/privacy", "/manifest.webmanifest", "/api/keep-alive"];
 
 function isPublicPath(pathname: string) {
   return PUBLIC_PATHS.some(

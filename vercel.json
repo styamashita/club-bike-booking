@@ -1,3 +1,11 @@
 {
-  "regions": ["hnd1"]
+  "regions": ["hnd1"],
+  "schedules": {
+    "keep-alive": {
+      "schedule": "0 0,8,16 * * *",
+      "timezone": "Asia/Tokyo",
+      "path": "/api/keep-alive",
+      "requestMethod": "GET"
+    }
+  }
 }

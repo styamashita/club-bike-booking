@@ -84,3 +84,14 @@ model Reservation {
 
   @@map("reservations")
 }
+
+// Supabase 無料プランの自動一時停止を防ぐための1行だけのテーブル。
+// Vercel の Schedules が1日3回 /api/keep-alive を呼び、id=1 の行の last_seen_at を更新する。
+// 消さないこと（消すと、利用が少ない時期に DB が一時停止する）
+model KeepAlive {
+  // 1 固定（アプリは id=1 の行だけを upsert する）
+  id         Int      @id
+  lastSeenAt DateTime @map("last_seen_at") @db.Timestamptz(6)
+
+  @@map("keep_alive")
+}

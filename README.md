@@ -90,7 +90,8 @@ npm run dev                   # http://localhost:3000 で開く
 
 ### Vercel に公開するとき
 
-- Environment Variables に `NEXT_PUBLIC_SUPABASE_URL`、`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`、`DATABASE_URL`、`CLUB_PASSPHRASE` を入れます（`DIRECT_URL` は不要）。
+- Environment Variables に `NEXT_PUBLIC_SUPABASE_URL`、`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`、`DATABASE_URL`、`CLUB_PASSPHRASE`、`CRON_SECRET` を入れます（`DIRECT_URL` は不要）。
+- `CRON_SECRET` は、Supabase の一時停止を防ぐ定期実行（Vercel の Schedules が1日3回 `/api/keep-alive` を呼ぶ。設定は `vercel.json`）の認証に使います。16文字以上のランダムな文字列にし、設定や変更のあとは再デプロイします。
 - ビルドは `npm run build`（`prisma generate` → `next build`）のままで動きます。関数のリージョンは `vercel.json` で東京（hnd1）にしています。
 - Supabase の Site URL と Redirect URLs に、公開した URL（`https://<アプリ>.vercel.app` と `https://<アプリ>.vercel.app/auth/callback`）を足します。
 - Google の OAuth 同意画面に、ホームページとプライバシーポリシー（`/privacy`）の URL を入れます。

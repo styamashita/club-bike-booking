@@ -86,3 +86,13 @@
 - **色は部車ごとに分けず、ほかの人は濃いグレー（neutral-700）、自分の予約だけアクセント色にした**／依頼による。CLAUDE.md の「色はグレーの濃淡＋アクセント1色」に収まる。凡例も付けた。
 - **予約できない部車の行は、日付の部分だけ透明度を下げ、マスをリンクにしない。部車名の列（sticky）には透明度をかけず、文字を薄くして「予約不可」と添える**／sticky の列を透明にすると、横スクロールしたときに後ろの帯が透けて見えるため。狭い列で折り返さない短い言葉にした。
 - **375px では横スクロールにし、部車名の列（96px、3行まで）を固定した**／確認すると、80px では「Cannondale」が単語の途中で切れ、2行では「SCOTT SPEEDSTER 50」と「55」が見分けられなかったため。週の範囲の表示は曜日を省いた「11/22〜11/28」にし、前の週・次の週と1行に収めた。
+
+## データベースの一時停止を防ぐ（2026-11-26）
+
+- **Vercel の Schedules で1日3回（日本時間 0・8・16時）`GET /api/keep-alive` を呼び、専用テーブル keep_alive の id=1 の行を upsert して last_seen_at を更新する**／Supabase の無料プランは、1週間ほど DB の利用が少ないと自動で一時停止するため。予約などのテーブルには触らず、1行だけを上書きするので、データが増え続けることもない。
+- **DB は Prisma で書き込み、supabase-js は使わない**／Data API を無効にしているため。アプリの他の部分と同じ接続（Transaction pooler の DATABASE_URL）を使う。
+- **認証はログインではなく CRON_SECRET で行う。Authorization ヘッダーと「Bearer <CRON_SECRET>」を、両方 SHA-256 にそろえてから `timingSafeEqual` で比べ、一致しなければ 401。CRON_SECRET が空なら常に 401**／Vercel が CRON_SECRET を Bearer で付けて呼ぶ仕組みのため。比べる時間から推測されないようにし、設定漏れのときに誰でも書き込めてしまう事故も防ぐ（部員登録の合言葉と同じ考え方）。
+- **/api/keep-alive は Proxy の公開パスに入れた**／Schedules は Cookie なしで呼ぶので、ログイン画面へ転送されると届かないため。本当の認証は Route Handler の中で行う。
+- **最初に `await connection()` を呼び、どのレスポンスにも `Cache-Control: no-store` を付ける。成功は `{ ok: true }` だけを返し、DB の失敗はログに残して 500**／Cache Components では、リクエストの情報を読まない GET の Route Handler はビルド時に事前レンダリングされるため、毎回確実に DB に書き込むようにした。レスポンスには詳しいことを出さない。
+- **vercel.json の schedules は `timezone: "Asia/Tokyo"` で `0 0,8,16 * * *` と書き、`requestMethod: "GET"` にした。jitter は書かない**／UTC に直すより読みやすいため。Schedules の既定は POST なので GET を明示した。Hobby の jitter は15分固定なので、実際の実行は各時刻から最大15分遅れる。
+- **keep_alive にも RLS を有効にした（ポリシーなし）。マイグレーションは変更前後の schema.prisma の差分から作り、DROP・EXCLUDE・CHECK やほかのテーブル名が含まれないことを確かめた**／CLAUDE.md のルールのため。

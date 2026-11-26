@@ -13,6 +13,7 @@ Claude Code への常設ルールです。作業の前に毎回読んでくだ�
 - Supabase の Data API は無効にしてある。supabase-js はログイン（Auth）にだけ使い、supabase.from() などでテーブルを読み書きしない
 - 認証：Supabase Auth の Google ログイン（@supabase/ssr、Cookie ベース）
 - デプロイ：Vercel（Hobby プラン）
+- Supabase 無料プランの自動一時停止を防ぐため、Vercel の Schedules で1日3回（日本時間 0・8・16時）GET /api/keep-alive を呼び、Prisma で keep_alive テーブルの1行を更新する（CRON_SECRET で認証し、supabase-js は使わない）
 - 追加ライブラリは最小限。入れるときは理由を一言添える
 
 ## 作る機能（これ以外は作らない）
@@ -49,6 +50,7 @@ Claude Code への常設ルールです。作業の前に毎回読んでくだ�
 - Vehicle：id, name, note（任意）, isActive（既定 true。false の部車は予約できない）, createdAt
   - 紹介用（すべて任意。名前は vehicles.json のキーと同じ）：slug（ユニーク。詳細ページの URL と seed の照合に使う）, brand（メーカー）, brandKana（メーカーの読み）, country（国）, model（モデル名）, edition（限定モデル名など）, category（種類）, color（色）, year（年式。文字）, price（価格。文字）, ratings（評価。JSON：{"hillclimb": 2, …}、値は 1〜4）, features（特徴。JSON：[{"title", "body"}]）, summary（おすすめ文）, caution（注意書き）, image（写真のパス。例：/vehicles/giant-tcr-1.jpg）
 - Reservation：id, vehicleId, memberId, startAt, endAt, memo（任意）, createdAt
+- KeepAlive：id（1 固定の主キー）, lastSeenAt（timestamptz）。Supabase の一時停止を防ぐための1行だけのテーブル（/api/keep-alive が更新する）
 - id と createdAt は DB 側で自動生成する（id は gen_random_uuid() など。Prisma の cuid() のようにアプリ側で作る方式は使わない）。Supabase の Table Editor から行を追加しても動くようにするため
 - 部車のデータは prisma/data/vehicles.json に書き、prisma/seed.ts が slug で照合して登録・更新する（何度実行しても重複しない。isActive と note は触らない）。写真は public/vehicles/ に置く
 
@@ -69,6 +71,7 @@ Claude Code への常設ルールです。作業の前に毎回読んでくだ�
 - 秘密情報は .env.local にだけ書き、絶対にコミットしない。.env.example は常に最新にしておく
 - Vercel のビルドで Prisma Client が生成されるようにする
 - データベースは東京にあるので、Vercel の関数も東京リージョン（hnd1）で動くように vercel.json で設定する
+- keep_alive テーブルと /api/keep-alive は消さない（Supabase の一時停止を防ぐため）
 
 ## 画面
 - 文言・コメント・説明はすべて日本語
