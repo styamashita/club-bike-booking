@@ -1,5 +1,75 @@
 # 部車予約（サイクリング部）
 
+> 採用ご担当の方へ：前半に、このプロジェクトの概要・画面・構成・工夫した点・開発の進め方をまとめています。後半は、運用と開発のための説明です。
+
+## 概要
+
+- サイクリング部（部員51人）の共有自転車10台を、部員がスマホから予約する Web アプリです。
+- ゴールは「誰が・いつ・どの部車を使うかが一目でわかり、二重予約が起きない」ことです。
+- 2026年11月22日に公開し、部で運用しています。
+- 費用は0円です（Vercel の Hobby プランと Supabase の Free プランの無料枠。独自ドメインは使っていません）。
+
+## 画面
+
+スマホの幅で撮った画面です。部員の名前や予約は見本のデータです（実在の部員の情報は写していません）。
+
+<table>
+  <tr>
+    <td align="center" valign="top"><img src="docs/images/top.png" width="180" alt="予約一覧の画面"><br>予約一覧<br><sub>これからの予約と利用中の予約</sub></td>
+    <td align="center" valign="top"><img src="docs/images/new-reservation.png" width="180" alt="予約作成の画面"><br>予約作成<br><sub>部車を写真で選ぶ</sub></td>
+    <td align="center" valign="top"><img src="docs/images/calendar.png" width="180" alt="空き状況の画面"><br>空き状況<br><sub>部車×7日間の表。自分の予約は緑</sub></td>
+    <td align="center" valign="top"><img src="docs/images/vehicle-detail.png" width="180" alt="部車の詳細の画面"><br>部車の詳細<br><sub>写真・評価・特徴から予約へ</sub></td>
+  </tr>
+</table>
+
+## 構成
+
+```mermaid
+flowchart LR
+  browser["ブラウザ（スマホ）"] -->|HTTPS| app["Next.js<br/>Vercel・東京リージョン"]
+  app -->|Prisma| db[("Supabase Postgres<br/>RLS 有効・Data API 無効")]
+  app -->|"@supabase/ssr"| auth["Supabase Auth"]
+  auth -->|OAuth| google["Google ログイン"]
+  schedules["Vercel Schedules<br/>1日3回"] -->|"GET /api/keep-alive"| app
+```
+
+- 画面の表示と、データの読み書き・権限チェックは、すべて Next.js のサーバー側（Server Components・Server Actions）で行います。
+- データベースの読み書きは Prisma だけで行い、Supabase のライブラリ（`@supabase/ssr`）はログインにだけ使います。
+
+## 工夫した点
+
+### 二重予約を DB の排他制約で防ぐ
+
+同じ部車で時間が重なる予約を、Postgres の排他制約（btree_gist の `EXCLUDE USING gist`）で禁止しています。予約の区間は `[開始, 終了)` なので、10:00 に返す予約と 10:00 に借りる予約は両立します。同時に2件届いても、後の方は DB が必ず弾きます。アプリ側でもトランザクションの中で重なりを確かめ、どの予約と重なっているかをわかりやすく伝えます。
+
+### Data API を切り、RLS をかける
+
+Supabase の公開用の鍵（publishable key）はブラウザに渡るため、Data API を無効にし、全テーブルで RLS をポリシーなしで有効にしています。テーブルを読み書きできるのはサーバー側の Prisma だけです。
+
+### 権限をデータに触る直前で確かめる
+
+ログインと部員登録の確認は、Proxy（Middleware）に任せず、各ページと Server Action の最初で毎回行います（`requireMember()`。トークンは `getClaims()` で検証）。予約のキャンセルは、削除の条件に「本人の予約」と「まだ終わっていない」を入れた1つの SQL で行うので、他人の予約や終わった予約は消せません。
+
+### keep-alive で Supabase の一時停止を防ぐ
+
+Supabase の無料プランは、利用が少ないと1週間ほどで一時停止します。そこで Vercel Schedules が1日3回（日本時間 0・8・16時）、`CRON_SECRET` を付けて `/api/keep-alive` を呼び、専用テーブルの1行を更新しています。
+
+それぞれの判断と理由は [docs/decisions.md](docs/decisions.md) にまとめています。
+
+## 開発の進め方
+
+- このアプリは、AI のコーディングエージェント **Claude Code** と一緒に作りました。
+- **自分が行ったこと**：要件を決めること、設計の判断、外部サービス（Supabase・Google Cloud・Vercel）の設定、動作の確認。
+- **Claude Code が行ったこと**：コードを書くこと。
+- [CLAUDE.md](CLAUDE.md) は、Claude Code への指示書です。技術構成・作る機能と作らない機能・必ず守るルール（権限チェック、二重予約の防止、秘密情報の扱いなど）・デザインの決まりを書いています。
+- 依頼ごとに「計画を見せてから実装 → lint と build → スマホ幅で画面を確認 → コミット」の順で進め、設計の判断は [docs/decisions.md](docs/decisions.md) に「判断／理由」の形で残しました。
+
+---
+
+## 運用・開発のための説明
+
+ここから下は、部での運用と開発のための説明です。
+
 サイクリング部（部員約50人）の部車を、部員がスマホから予約する Web アプリです。
 「誰が・いつ・どの部車を使うかが一目でわかり、二重予約が起きない」ことをゴールにしています。
 
